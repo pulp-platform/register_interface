@@ -12,7 +12,6 @@ import os.path
 import yaml
 from mako import exceptions
 from mako.template import Template
-from pkg_resources import resource_filename
 
 from .ip_block import IpBlock
 
@@ -20,7 +19,7 @@ from .ip_block import IpBlock
 def gen_fpv(block: IpBlock, outdir):
     # Read Register templates
     fpv_csr_tpl = Template(
-        filename=resource_filename('reggen', 'fpv_csr.sv.tpl'))
+        filename=os.path.join(os.path.dirname(__file__), 'fpv_csr.sv.tpl'))
 
     # Generate a module with CSR assertions for each device interface. For a
     # device interface with no name, we generate <block>_csr_assert_fpv. For a

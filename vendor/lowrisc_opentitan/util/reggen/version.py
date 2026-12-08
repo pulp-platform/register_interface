@@ -7,7 +7,13 @@ import os
 import subprocess
 import sys
 
-import pkg_resources  # part of setuptools
+try:
+    from importlib.metadata import version
+except ImportError:  # Python < 3.8
+    from pkg_resources import get_distribution
+
+    def version(package):
+        return get_distribution(package).version
 
 
 def show_and_exit(clitool, packages):
@@ -20,5 +26,5 @@ def show_and_exit(clitool, packages):
         ver = 'not found (not in Git repository?)'
     sys.stderr.write(clitool + " Git version " + ver + '\n')
     for p in packages:
-        sys.stderr.write(p + ' ' + pkg_resources.require(p)[0].version + '\n')
+        sys.stderr.write(p + ' ' + version(p) + '\n')
     exit(0)
